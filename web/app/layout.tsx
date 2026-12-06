@@ -8,8 +8,8 @@ import {
 import { theme } from "../theme";
 
 export const metadata = {
-  title: "Mantine Next.js template",
-  description: "I am using Mantine with Next.js!",
+  title: "feedbazk",
+  description: "ZPK based feedback system",
 };
 
 export default function RootLayout({ children }: { children: any }) {
