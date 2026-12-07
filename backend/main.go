@@ -1,23 +1,19 @@
 package main
 
 import (
-	"fmt"
-	"os"
-	"strings"
-
-	"github.com/labstack/echo/v5"
+	"context"
+	"embed"
+	"github.com/neel4os/feebazk/backend/cmd"
 )
 
+
+//go:embed migration/*.sql
+var embedMigrations embed.FS
+
 func main() {
-	e := echo.New()
-	e.GET("/api/health", func(c *echo.Context) error {
-		return c.String(200, "OK")
-	})
-	port := strings.TrimPrefix(os.Getenv("PORT"), ":")
-	if port == "" {
-		port = "8080"
-	}
-	if err := e.Start(fmt.Sprintf(":%s", port)); err != nil {
-		e.Logger.Error("failed to start server", "error", err)
+	ctx := context.Background()
+	ctx = context.WithValue(ctx, "embedMigrations", embedMigrations)
+	if err := cmd.Run(ctx); err != nil {
+		panic(err)
 	}
 }
