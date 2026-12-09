@@ -5,8 +5,13 @@ import (
 )
 
 type Config struct {
-	DatabaseURL string `env:"DATABASE_URL" env-required:"true"`
-	DebugLog    bool   `env:"DEBUG_LOG" env-default:"true"`
+	DatabaseURL  string `env:"DATABASE_URL" env-required:"true"`
+	DebugLog     bool   `env:"DEBUG_LOG" env-default:"true"`
+	ServerConfig ServerConfig
+}
+
+type ServerConfig struct {
+	Port int `env:"PORT" env-default:"8080"`
 }
 
 func LoadConfig() (*Config, error) {

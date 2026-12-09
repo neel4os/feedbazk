@@ -13,6 +13,7 @@ var rootCmd = &cobra.Command{
 
 func init() {
 	rootCmd.AddCommand(migrationCmd)
+	rootCmd.AddCommand(runserverCmd)
 }
 
 func Run(ctx context.Context) error {
