@@ -1,0 +1,18 @@
+.root {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.root[data-shown] {
+    opacity: 1;
+    transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .root {
+        opacity: 1;
+        transform: none;
+        transition: none;
+    }
+}

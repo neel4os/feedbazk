@@ -1,0 +1,63 @@
+.root {
+    position: relative;
+    overflow: hidden;
+    padding: 80px 0;
+}
+
+.glow {
+    position: absolute;
+    inset: -20% -10% auto -10%;
+    height: 560px;
+    background: radial-gradient(60% 60% at 50% 0%, var(--mantine-color-violet-5) 0%, transparent 70%);
+    opacity: 0.25;
+    filter: blur(40px);
+    pointer-events: none;
+    animation: drift 12s ease-in-out infinite alternate;
+}
+
+/* Mantine's Stack `align` prop can't be responsive, so do it here (62em = Mantine's md breakpoint) */
+.copy {
+    align-items: center;
+}
+
+@media (min-width: 62em) {
+    .copy {
+        align-items: flex-start;
+    }
+}
+
+.line {
+    display: block;
+}
+
+.rise {
+    animation: rise 0.7s ease both;
+}
+
+.d1 { animation-delay: 0.1s; }
+.d2 { animation-delay: 0.3s; }
+.d3 { animation-delay: 0.5s; }
+.d4 { animation-delay: 0.7s; }
+
+.float {
+    animation: rise 0.8s ease 0.4s both, bob 6s ease-in-out 1.2s infinite alternate;
+}
+
+@keyframes drift {
+    from { transform: translateX(-3%); }
+    to { transform: translateX(3%); }
+}
+
+@keyframes rise {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: none; }
+}
+
+@keyframes bob {
+    from { transform: translateY(0); }
+    to { transform: translateY(-8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .glow, .rise, .float { animation: none; }
+}

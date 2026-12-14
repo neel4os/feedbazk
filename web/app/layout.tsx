@@ -6,10 +6,12 @@ import {
   mantineHtmlProps,
 } from "@mantine/core";
 import { theme } from "../theme";
+import { SiteHeader } from "../components/layout/SiteHeader"; // <-- add
+import { SiteFooter } from "../components/layout/SiteFooter";
 
 export const metadata = {
-  title: "Mantine Next.js template",
-  description: "I am using Mantine with Next.js!",
+  title: "Veil: anonymous by math, not by policy",
+  description: "Anonymous feedback, polls and discussions powered by zero-knowledge proofs.",
 };
 
 export default function RootLayout({ children }: { children: any }) {
@@ -24,7 +26,13 @@ export default function RootLayout({ children }: { children: any }) {
         />
       </head>
       <body>
-        <MantineProvider theme={theme}>{children}</MantineProvider>
+        <MantineProvider theme={theme}>
+          <div style={{ minHeight: "100dvh", display: "flex", flexDirection: "column" }}>
+            <SiteHeader />
+            <main style={{ flex: 1 }}>{children}</main>
+            <SiteFooter />
+          </div>
+        </MantineProvider>
       </body>
     </html>
   );

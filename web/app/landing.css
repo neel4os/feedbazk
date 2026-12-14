@@ -1,0 +1,4 @@
+/* Import this once from your root layout (or paste the rules into your globals.css) */
+html { scroll-behavior: smooth; }
+[id] { scroll-margin-top: 72px; } /* so anchors don't hide under the sticky header */
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

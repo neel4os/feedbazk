@@ -542,6 +542,24 @@ __metadata:
   languageName: node
   linkType: hard
 
+"@tabler/icons-react@npm:^3.58.0":
+  version: 3.58.0
+  resolution: "@tabler/icons-react@npm:3.58.0"
+  dependencies:
+    "@tabler/icons": "npm:3.58.0"
+  peerDependencies:
+    react: ">= 16"
+  checksum: 10c0/d0667473ef782c92a775351cb3073d7a8f6bed53fbe84f077258865552b9a65e20cac695ef0fd6777f4538b61bd892e99337f5f1226d28e29805df84042b5d27
+  languageName: node
+  linkType: hard
+
+"@tabler/icons@npm:3.58.0":
+  version: 3.58.0
+  resolution: "@tabler/icons@npm:3.58.0"
+  checksum: 10c0/f4507340f751ab4dfaf15aaf5c09844281e1da2df95a75ec16ae8ebc7168adc18e8b0c893494d266936809280175bfe9bda302a78b8b9a52baa4f6ae6a0a82fd
+  languageName: node
+  linkType: hard
+
 "@types/node@npm:24.3.3":
   version: 24.3.3
   resolution: "@types/node@npm:24.3.3"
@@ -801,6 +819,7 @@ __metadata:
   dependencies:
     "@mantine/core": "npm:9.8.0"
     "@mantine/hooks": "npm:9.8.0"
+    "@tabler/icons-react": "npm:^3.58.0"
     "@types/node": "npm:24.3.3"
     "@types/react": "npm:19.2.14"
     "@types/react-dom": "npm:^19.2.1"

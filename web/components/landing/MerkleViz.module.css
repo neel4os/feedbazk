@@ -1,0 +1,84 @@
+.svg {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.edge {
+    fill: none;
+    stroke: var(--mantine-color-default-border);
+    stroke-width: 1.5;
+}
+
+.node {
+    fill: var(--mantine-color-body);
+    stroke: var(--mantine-color-gray-5);
+    stroke-width: 1.5;
+}
+
+.rootNode {
+    fill: var(--mantine-color-teal-6);
+}
+
+.ring {
+    fill: none;
+    stroke: var(--mantine-color-teal-5);
+    stroke-width: 2;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: ring 2.4s ease-out infinite;
+}
+
+.label {
+    fill: var(--mantine-color-dimmed);
+    font-size: 11px;
+}
+
+/* 8 leaves x 2s each = one 16s loop; --i is the leaf index */
+.active {
+    opacity: 0;
+    animation: flash 16s linear infinite;
+    animation-delay: calc(var(--i) * 2s);
+}
+
+.draw {
+    fill: none;
+    stroke: var(--mantine-color-violet-5);
+    stroke-width: 3;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-dasharray: 1;
+    stroke-dashoffset: 1;
+    animation: draw 16s linear infinite;
+    animation-delay: calc(var(--i) * 2s);
+}
+
+.halo {
+    fill: var(--mantine-color-violet-5);
+    opacity: 0.25;
+}
+
+@keyframes flash {
+    0% { opacity: 0; }
+    1% { opacity: 1; }
+    11% { opacity: 1; }
+    12% { opacity: 0; }
+    100% { opacity: 0; }
+}
+
+@keyframes draw {
+    0% { stroke-dashoffset: 1; }
+    5% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes ring {
+    0% { transform: scale(1); opacity: 0.8; }
+    100% { transform: scale(2.4); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .active { animation: none; opacity: 0.3; }
+    .draw { animation: none; stroke-dashoffset: 0; }
+    .ring { animation: none; opacity: 0; }
+}
