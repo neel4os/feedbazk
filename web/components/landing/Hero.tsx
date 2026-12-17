@@ -3,9 +3,10 @@
 import { Badge, Box, Button, Container, Group, Paper, SimpleGrid, Stack, Text, Title } from "@mantine/core";
 import { IconArrowRight, IconEyeOff, IconKey, IconShieldCheck } from "@tabler/icons-react";
 import Link from "next/link";
-import { MerkleViz } from "./MerkleViz";
 import { ROUTES } from "./config";
 import classes from "./Hero.module.css";
+import { TypingCard } from "./typingcards";
+import { TypedUseCases } from "./TypedUseCases";
 
 export function Hero() {
     return (
@@ -60,8 +61,10 @@ export function Hero() {
                             <Text size="sm">Your key is created in your browser and never leaves it.</Text>
                         </Group>
                     </Stack>
-
-                    <Paper withBorder shadow="lg" radius="xl" p="lg" className={classes.float}>
+                    <Box className={`${classes.rise} ${classes.d3}`}>
+                        <TypedUseCases />
+                    </Box>
+                    {/* <Paper withBorder shadow="lg" radius="xl" p="lg" className={classes.float}>
                         <Group justify="space-between" mb="xs">
                             <Badge color="gray" variant="light" leftSection={<IconEyeOff size={14} />}>
                                 Author hidden
@@ -72,12 +75,13 @@ export function Hero() {
                         </Group>
                         <Text mb="md">“The Friday standups aren’t working for us. Can we try async updates?”</Text>
                         <MerkleViz />
+                        <TypingCard />       
                         <Text size="sm" c="dimmed" ta="center" mt="xs">
                             Any member could be the author. The proof looks identical for each.
                         </Text>
-                    </Paper>
+                    </Paper> */}
                 </SimpleGrid>
             </Container>
         </Box>
-    );
+    )
 }

@@ -1,0 +1,22 @@
+.word {
+    display: block;
+    min-height: 1.15em; /* keeps the layout still while the word is empty */
+}
+
+.caret {
+    display: inline-block;
+    width: 0.07em;
+    height: 0.95em;
+    margin-left: 0.06em;
+    vertical-align: text-bottom;
+    background: var(--mantine-color-violet-5);
+    animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+    50% { opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .caret { animation: none; }
+}
