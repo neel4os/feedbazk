@@ -3,18 +3,10 @@
   "services": {
     "frontend": {
       "root": "web/",
-      "runtime": "container"
-    },
-    "backend": {
-      "root": "backend/",
-      "runtime": "container"
+      "framework": "nextjs"
     }
   },
   "rewrites": [
-    {
-      "source": "/api/(.*)",
-      "destination": { "service": "backend" }
-    },
     {
       "source": "/(.*)",
       "destination": { "service": "frontend" }
